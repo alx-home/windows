@@ -52,9 +52,15 @@ Mutex::~Mutex() {
    }
 }
 
-Mutex::operator bool() const { return handle_ != nullptr; }
+Mutex::
+operator bool() const {
+   return handle_ != nullptr;
+}
 
-Mutex::operator HANDLE() const { return handle_; }
+Mutex::
+operator HANDLE() const {
+   return handle_;
+}
 
 Mutex
 CreateLock(std::string_view name) {

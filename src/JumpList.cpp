@@ -240,7 +240,9 @@ JumpList::AddTask(std::string_view title, std::string_view app, std::string_view
       return;
    }
 
-   ScopeExit _{[&propvar]() { PropVariantClear(&propvar); }};
+   ScopeExit _{[&propvar]() {
+      PropVariantClear(&propvar);
+   }};
 
    if (auto const hr = property_store->Commit(); !SUCCEEDED(hr)) {
       failed_ = true;
@@ -293,7 +295,9 @@ JumpList::AddTaskSeparator() {
       return;
    }
 
-   ScopeExit _{[&propvar]() { PropVariantClear(&propvar); }};
+   ScopeExit _{[&propvar]() {
+      PropVariantClear(&propvar);
+   }};
 
    if (auto const hr = property_store->Commit(); !SUCCEEDED(hr)) {
       failed_ = true;

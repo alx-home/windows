@@ -62,8 +62,10 @@ struct KeyHandler {
    LSTATUS Open(HKEY hKey, LPCSTR lpSubKey, uint32_t ulOptions, REGSAM access) {
       Close();
 
-      if (auto const status = RegOpenKeyExA(hKey, lpSubKey, ulOptions, access, &key_);
-          status != ERROR_SUCCESS) {
+      if (
+        auto const status = RegOpenKeyExA(hKey, lpSubKey, ulOptions, access, &key_);
+        status != ERROR_SUCCESS
+      ) {
          key_ = nullptr;
          return status;
       }
@@ -74,9 +76,11 @@ struct KeyHandler {
    LSTATUS Create(HKEY hKey, LPCSTR lpSubKey, uint32_t option, REGSAM access) {
       Close();
 
-      if (auto const status =
-            RegCreateKeyExA(hKey, lpSubKey, 0, nullptr, option, access, nullptr, &key_, nullptr);
-          status != ERROR_SUCCESS) {
+      if (
+        auto const status =
+          RegCreateKeyExA(hKey, lpSubKey, 0, nullptr, option, access, nullptr, &key_, nullptr);
+        status != ERROR_SUCCESS
+      ) {
          key_ = nullptr;
          return status;
       }

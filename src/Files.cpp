@@ -55,7 +55,8 @@ CreationTime(std::filesystem::path const& path) {
    CloseHandle(handle);
 
    return std::chrono::system_clock::time_point{
-     std::chrono::duration<int64_t, std::ratio<1, 10'000'000>>{std::bit_cast<int64_t>(creation_time)
+     std::chrono::duration<int64_t, std::ratio<1, 10'000'000>>{
+       std::bit_cast<int64_t>(creation_time)
      }
    };
 }

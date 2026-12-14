@@ -69,7 +69,9 @@ template <class SELF>
 constexpr void
 Key<STORE, PATH, PARENT_KEY, OWNED>::Apply(this SELF&& self, auto&& apply) {
    std::apply(
-     [&]<_key... KEY>(KEY&&... ptr) constexpr { (apply((self.*ptr).key_), ...); },
+     [&]<_key... KEY>(KEY&&... ptr) constexpr {
+        (apply((self.*ptr).key_), ...);
+     },
      std::remove_cvref_t<SELF>::KEYS
    );
 }
@@ -209,7 +211,9 @@ Key<STORE, PATH, PARENT_KEY, OWNED>::Clear(this SELF&& self) {
    if constexpr (IS_OWNED) {
       self.Delete();
    } else {
-      self.Apply([](auto& key) constexpr { key.Clear(); });
+      self.Apply([](auto& key) constexpr {
+         key.Clear();
+      });
    }
 }
 

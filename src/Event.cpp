@@ -48,8 +48,14 @@ Event::~Event() {
    }
 }
 
-Event::operator bool() const { return handle_ != INVALID_HANDLE_VALUE; }
+Event::
+operator bool() const {
+   return handle_ != INVALID_HANDLE_VALUE;
+}
 
-Event::operator HANDLE const() const { return handle_; }
+Event::
+operator HANDLE const() const {
+   return handle_;
+}
 
 }  // namespace win32

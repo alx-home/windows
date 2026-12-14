@@ -181,7 +181,8 @@ struct ImportDirEntry {
 };
 static_assert(sizeof(ImportDirEntry) == 20);
 
-std::tuple<MZHeader, PeHeader, PeExtHeader, std::vector<SectionHeader>>
-  ReadPeInfo(std::span<std::byte const>);
+std::tuple<MZHeader, PeHeader, PeExtHeader, std::vector<SectionHeader>> ReadPeInfo(
+  std::span<std::byte const>
+);
 
 }  // namespace win32

@@ -50,7 +50,9 @@ CreateLink(std::string_view origin, std::string_view link, std::string_view desc
    }
    if (SUCCEEDED(hres)) {
       std::unique_ptr<IPersistFile, void (*)(IPersistFile*)> ppf{
-        nullptr, [](IPersistFile* ppf) constexpr { ppf->Release(); }
+        nullptr, [](IPersistFile* ppf) constexpr {
+           ppf->Release();
+        }
       };
 
       // Set the path to the shortcut target and add the description.
