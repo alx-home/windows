@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
+include(cmake/dependencies.cmake)
+
 win32_library(TARGET_NAME alx-home_windows
     FILES
         src/Env.cpp
