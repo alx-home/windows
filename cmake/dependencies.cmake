@@ -4,7 +4,7 @@ if(NOT COMMAND win32_library OR NOT win32_executable)
     FetchContent_Declare(
         build_tools
         GIT_REPOSITORY https://github.com/alx-home/build_tools
-        GIT_TAG 8ba65cf9c9db442f6fa41e478acba3b14cc5b43f
+        GIT_TAG 41a7abbb4869a84b1bb51262b8715a2a2506f0e8
         GIT_PROGRESS TRUE
     )
     FetchContent_MakeAvailable(build_tools)
@@ -16,7 +16,7 @@ if(NOT TARGET alx-home::cpp_utils)
     FetchContent_Declare(
         cpp_utils
         GIT_REPOSITORY https://github.com/alx-home/cpp_utils
-        GIT_TAG dbb788762f3b5a9149bc3cb60d3e14259d16e951
+        GIT_TAG 0de0a0f87cd1bba0061093de4dd8ca87433dece9
         GIT_PROGRESS TRUE
     )
     FetchContent_MakeAvailable(cpp_utils)
